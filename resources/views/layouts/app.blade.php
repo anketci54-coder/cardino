@@ -30,7 +30,8 @@
         <a class="wordmark" href="{{ route('panel') }}">Car<span>d</span>ino</a>
         <nav class="nav">
             <a href="{{ route('panel') }}" @class(['on' => request()->routeIs('panel')])>Panel</a>
-            <a href="{{ route('araclar.index') }}" @class(['on' => request()->routeIs('araclar.*')])>Araçlar</a>
+            <a href="{{ route('araclar.index') }}" @class(['on' => request()->routeIs('araclar.*') && !request()->routeIs('araclar.hizli')])>Araçlar</a>
+            <a href="{{ route('araclar.hizli') }}" @class(['on' => request()->routeIs('araclar.hizli')])>+ Hızlı giriş</a>
             <a href="{{ route('firsat.index') }}" @class(['on' => request()->routeIs('firsat.*')])>Fırsatlar</a>
             <a href="{{ route('maliyet.hesapla') }}" @class(['on' => request()->routeIs('maliyet.*')])>Maliyet hesapla</a>
             @if (auth()->user()->isAdmin())

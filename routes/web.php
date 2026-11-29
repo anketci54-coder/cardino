@@ -45,6 +45,9 @@ Route::middleware('auth')->group(function () {
     Route::post('maliyet-hesapla', [MaliyetHesapController::class, 'hesapla'])->name('maliyet.hesapla.sonuc');
     Route::post('araclar-tahminden', [AracController::class, 'tahminForm'])->name('araclar.tahmin');
 
+    Route::get('araclar-hizli', [AracController::class, 'hizliForm'])->name('araclar.hizli');
+    Route::post('araclar-hizli', [AracController::class, 'hizliStore'])->name('araclar.hizli.kaydet');
+
     Route::get('firsatlar', [FirsatController::class, 'index'])->name('firsat.index');
     Route::get('firsatlar/yeni', [FirsatController::class, 'create'])->name('firsat.create');
     Route::post('firsatlar', [FirsatController::class, 'store'])->name('firsat.store');
