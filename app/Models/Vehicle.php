@@ -12,7 +12,7 @@ use Illuminate\Support\Carbon;
 
 #[Fillable([
     'gallery_id', 'chassis_no', 'engine_no', 'origin', 'shipping_route', 'make', 'model', 'grade', 'model_year',
-    'first_registration', 'color', 'mileage_km', 'engine_cc', 'fuel', 'transmission', 'status',
+    'first_registration', 'color', 'mileage_km', 'engine_cc', 'fuel', 'transmission', 'status', 'odeme_durumu',
     'purchase_date', 'sold_on', 'buyer_name', 'sale_amount', 'sale_currency', 'sale_rate', 'sale_base', 'is_trade_in',
     'notes', 'created_by',
 ])]
@@ -29,6 +29,12 @@ class Vehicle extends Model
     public const FUELS = ['benzin' => 'Benzin', 'dizel' => 'Dizel', 'hibrit' => 'Hibrit', 'elektrik' => 'Elektrik'];
 
     public const TRANSMISSIONS = ['otomatik' => 'Otomatik', 'manuel' => 'Manuel'];
+
+    /** Ödeme durumu (antrepo modeli) */
+    public const ODEME_DURUMLARI = ['antrepo' => 'Antrepo — vergiler satışta', 'plakali' => 'Plakalı — ödendi'];
+
+    /** Teşhirdeki araç "yaşlanan stok" sayılır (gün) */
+    public const YASLANAN_GUN = 90;
 
     /** KKTC ithalat yaş sınırı (yıl), ilk kayıt tarihinden itibaren */
     public const IMPORT_AGE_LIMIT = 5;
@@ -118,6 +124,38 @@ class Vehicle extends Model
         return (float) ($this->relationLoaded('costs')
             ? $this->costs->sum('base_amount')
             : $this->costs()->sum('base_amount'));
+    }
+
+    /** Satışta ödenecek kalemler toplamı (GBP): gümrük + vergiler + liman + ruhsat + komisyoncu. */
+    public function satistaOdenecekBase(): float
+    {
+        return (float) ($this->relationLoaded('costs')
+            ? $this->costs->whereIn('category', VehicleCost::SATIS_KALEMLERI)->sum('base_amount')
+            : $this->costs()->whereIn('category', VehicleCost::SATIS_KALEMLERI)->sum('base_amount'));
+    }
+
+    /**
+     * Şu an galeride bağlı sermaye (GBP). Plakalıysa tüm maliyet; antrepodaysa
+     * satışta ödenecek kalemler hariç (çünkü onlar henüz ödenmedi).
+     */
+    public function bagliSermayeBase(): float
+    {
+        if ($this->odeme_durumu === 'plakali') {
+            return $this->totalCostBase();
+        }
+
+        return $this->totalCostBase() - $this->satistaOdenecekBase();
+    }
+
+    public function odemeDurumuLabel(): string
+    {
+        return self::ODEME_DURUMLARI[$this->odeme_durumu] ?? (string) $this->odeme_durumu;
+    }
+
+    /** Teşhirdeki araç yaşlanan stok mu (satılmamış ve YASLANAN_GUN'ü geçmiş) */
+    public function yaslananStokMu(): bool
+    {
+        return ! $this->isSold() && ($this->daysInStock() ?? 0) >= self::YASLANAN_GUN;
     }
 
     /** Satış kârı (GBP): satış − toplam maliyet. Satış yoksa null. */

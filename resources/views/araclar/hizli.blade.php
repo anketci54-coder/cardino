@@ -135,6 +135,15 @@
         @error('alis_fiyat')<div class="err">{{ $message }}</div>@enderror
     </label>
 
+    <label class="alan">
+        <span class="etk">Ödeme durumu *</span>
+        <select name="odeme_durumu">
+            @foreach (Vehicle::ODEME_DURUMLARI as $k => $t)
+                <option value="{{ $k }}" @selected(old('odeme_durumu','antrepo')===$k)>{{ $t }}</option>
+            @endforeach
+        </select>
+    </label>
+
     <div class="ikili">
         <label class="alan">
             <span class="etk">Menşe</span>

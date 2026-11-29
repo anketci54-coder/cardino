@@ -125,6 +125,7 @@ class AracController extends Controller
             'mileage_km' => ['nullable', 'integer', 'min:0', 'max:2000000'],
             'engine_cc' => ['required', 'integer', 'min:0', 'max:20000'],
             'fuel' => ['required', Rule::in(array_keys(Vehicle::FUELS))],
+            'odeme_durumu' => ['required', Rule::in(array_keys(Vehicle::ODEME_DURUMLARI))],
             'kullanim' => ['required', 'in:ozel,ticari'],
             'alis_fiyat' => ['required', 'numeric', 'min:0'],
             'alis_para' => ['required', Rule::in(array_keys(Para::CURRENCIES))],
@@ -156,6 +157,7 @@ class AracController extends Controller
             'fuel' => $data['fuel'],
             'transmission' => 'otomatik',
             'status' => 'stokta',
+            'odeme_durumu' => $data['odeme_durumu'],
             'purchase_date' => Carbon::today()->toDateString(),
             'created_by' => $user->id,
         ]);
@@ -356,6 +358,7 @@ class AracController extends Controller
             'fuel' => ['nullable', Rule::in(array_keys(Vehicle::FUELS))],
             'transmission' => ['nullable', Rule::in(array_keys(Vehicle::TRANSMISSIONS))],
             'status' => ['required', Rule::in(array_keys(Vehicle::STATUSES))],
+            'odeme_durumu' => ['nullable', Rule::in(array_keys(Vehicle::ODEME_DURUMLARI))],
             'purchase_date' => ['nullable', 'date'],
             'notes' => ['nullable', 'string', 'max:5000'],
         ], [

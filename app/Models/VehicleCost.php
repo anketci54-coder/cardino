@@ -29,6 +29,12 @@ class VehicleCost extends Model
         'diger' => 'Diğer',
     ];
 
+    /**
+     * Antrepo modelinde araç SATILINCA ödenen kalemler (gümrükleme anında).
+     * Diğer kalemler varışta ödenmiş = bağlı sermaye sayılır.
+     */
+    public const SATIS_KALEMLERI = ['gumruk', 'digervergi', 'liman', 'kayit', 'komisyoncu'];
+
     protected function casts(): array
     {
         return [

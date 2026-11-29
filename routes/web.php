@@ -4,6 +4,7 @@ use App\Http\Controllers\AracController;
 use App\Http\Controllers\Auth\GirisController;
 use App\Http\Controllers\Auth\SifreController;
 use App\Http\Controllers\DosyaController;
+use App\Http\Controllers\StokController;
 use App\Http\Controllers\FirsatController;
 use App\Http\Controllers\MaliyetController;
 use App\Http\Controllers\MaliyetHesapController;
@@ -47,6 +48,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('araclar-hizli', [AracController::class, 'hizliForm'])->name('araclar.hizli');
     Route::post('araclar-hizli', [AracController::class, 'hizliStore'])->name('araclar.hizli.kaydet');
+
+    Route::get('stok', [StokController::class, 'index'])->name('stok.index');
 
     Route::get('firsatlar', [FirsatController::class, 'index'])->name('firsat.index');
     Route::get('firsatlar/yeni', [FirsatController::class, 'create'])->name('firsat.create');
