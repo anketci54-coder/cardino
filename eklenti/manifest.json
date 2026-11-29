@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Cardino Yakala",
+  "version": "0.1.0",
+  "description": "Açık artırma / ilan sayfasındaki aracı tek tıkla Cardino'ya değerlendirmeye gönderir (SBT Japan, UK AutoTrader).",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://panel.cardino.space/*",
+    "https://*.sbtjapan.com/*",
+    "https://*.autotrader.co.uk/*"
+  ],
+  "action": {
+    "default_title": "Cardino Yakala",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "arkaplan.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.sbtjapan.com/*",
+        "https://*.autotrader.co.uk/*"
+      ],
+      "js": ["okuyucu.js", "icerik.js"],
+      "css": ["pencere.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
