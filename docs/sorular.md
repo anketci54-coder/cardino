@@ -1,75 +1,44 @@
-# Cardino — Galeri Anketi
+# Cardino — Galeri Anketi (can alıcı sorular)
 
-> Amaç: Galerinin araç alım–satım sürecini ve en çok zorlandığı noktaları anlamak,
-> sistemi gerçek işleyişe göre kurmak. Cevaplar galeriye özeldir, paylaşılmaz.
+> Amaç: Sistemi galerinin gerçek işleyişine ve en çok para/zaman kaybettiği yere göre kurmak.
+> Sadece kararımızı değiştiren sorular var. Cevaplar galeriye özeldir.
 
-**Galeri adı:** ________________________  **Tarih:** ____________
-**Görüşülen kişi / görevi:** ________________________
+**Galeri:** ____________  **Tarih:** ______  **Kişi/görev:** ____________
 
 ---
 
-## A. Galeri ve iş hacmi
+## A. Alım ve siteler
+1. Araçları hangi sitelerden alıyorsunuz, galerinin bu sitelere **üyeliği** var mı? ____________
+2. Bir aracı almadan önce "bu kâr eder mi, 5 yaşa takılır mı"yı **nasıl** kontrol ediyorsunuz — kafadan mı, hesaplayarak mı? ____________
+3. Araç **sipariş üzerine** mi alınıyor (müşteri istedi diye), yoksa "satarım" diyerek stoğa mı? ☐ Çoğu sipariş ☐ Çoğu stok ☐ Karışık
 
-1. Ayda ortalama kaç araç satıyorsunuz? ☐ 1–5  ☐ 6–15  ☐ 16–30  ☐ 30+
-2. Şu an galeride kaç araç var? ____________
-3. Araçları ağırlıklı nereden alıyorsunuz? ☐ Japonya  ☐ İngiltere  ☐ Yurt içi (2. el)  ☐ Takas
-4. Kaç kişi çalışıyor ve kim neyle ilgileniyor (alım / satış / evrak)? ________________________
+## B. Antrepo ve para zamanlaması (bağlı sermayeyi doğru hesaplamak için)
+4. **Liman/ardiye** ücretini ne zaman ödüyorsunuz? ☐ Araç gelince (antrepoya alırken) ☐ Satışta (müşteri çekince)
+5. **Gümrük müşaviri** ücretini ne zaman? ☐ Satışta ☐ Bir kısmı önceden ☐ Diğer: ____
+6. Antrepoda araç ne kadar bekleyebiliyor, **süre sınırı / ceza** var mı? ____________
 
-## B. Araç alım süreci
+## C. Maliyet ve vergi (hesap motorunun matrahı)
+7. Gümrük vergisi **neyin üzerinden** çıkıyor? ☐ Sizin alış fiyatınız ☐ Gümrüğün/müşavirin biçtiği değer ☐ Bilmiyorum
+8. Menşe (Japon / İngiliz) gümrük oranını değiştiriyor mu? ☐ Evet ☐ Hayır
+9. Şu an bir aracın toplam gümrüklü maliyetini **önceden** çıkarabiliyor musunuz? ☐ Evet, nasıl: ____ ☐ Hayır, tahmini / satışta görüyoruz
 
-5. Araçları hangi sitelerden / kanallardan alıyorsunuz? ________________________
-6. Bu sitelere galerinin üyeliği var mı? ☐ Evet  ☐ Hayır
-7. Bir aracı almaya karar verirken neye bakıyorsunuz? (birden çok işaretleyin)
-   ☐ Fiyat  ☐ Model/marka talebi  ☐ Hasar kaydı (auction sheet)  ☐ Km  ☐ 5 yaş sınırı  ☐ Tahmini kâr  ☐ Diğer: ______
-8. Aldıktan sonra araç galeriye gelene kadar ne kadar sürüyor? ____________ hafta
+## D. Fiyat ve piyasa (satış fiyatı özelliği)
+10. Satış fiyatını nasıl koyuyorsunuz? ☐ Maliyet + marj ☐ Piyasaya bakarak ☐ İkisi birlikte
+11. "Bu araç KKTC'de kaça satılır"ı **nereden** biliyorsunuz? ☐ Kendi geçmiş satışlarım ☐ Rakip galeriler ☐ İlan siteleri ☐ Tecrübe
+12. Sattığınız araçların fiyatını bir yere **kaydediyor** musunuz (sonra bakmak için)? ☐ Evet ☐ Hayır
 
-## C. Antrepo ve ödeme zamanlaması
+## E. Takas (takas değerleme özelliği)
+13. Takas aracına değeri **nasıl** biçiyorsunuz? ☐ Kendi satacağım fiyattan geri sayarak ☐ Piyasaya bakarak ☐ Tecrübeyle
+14. Takasta en çok neye bakıyorsunuz? ☐ Km ☐ Yıl ☐ Hasar/boya-değişen ☐ O modelin talebi ☐ Plaka/2.el durumu
+15. Takas aracı elde kalırsa zararı nasıl görüyorsunuz / takip ediyorsunuz? ____________
 
-9. Araç geldiğinde gümrükleniyor mu? ☐ Hayır, satılana kadar antrepoda plakasız bekliyor  ☐ Bazen peşin ödenip plakalanıyor
-10. Antrepoda bir araç en fazla ne kadar bekleyebiliyor? ____________ (süre sınırı / ceza var mı?) ______
-11. Liman / ardiye ücretini ne zaman ödüyorsunuz? ☐ Araç gelince (antrepoya alırken)  ☐ Satışta (müşteri çekerken)
-12. Gümrük müşaviri (komisyoncu) ücretini ne zaman ödüyorsunuz? ☐ Satışta  ☐ Bir kısmı önceden  ☐ Diğer: ______
-13. Araç gelene kadar cebinizden çıkan masraflar hangileri? (işaretleyin)
-   ☐ Araç bedeli  ☐ Alım komisyonu  ☐ İç nakliye  ☐ Navlun  ☐ Sigorta  ☐ Liman/ardiye  ☐ Diğer: ______
+## F. Stok, para kaybı ve günlük dert (en önemli bölüm)
+16. Bir araç kaç ay satılmazsa "elde kaldı / ölü stok" dersiniz? ______ ay
+17. **En çok parayı nerede** kaybediyorsunuz? ☐ Elde kalan araç ☐ Kur ☐ Takas ☐ Yanlış alım ☐ Tamir/hazırlık ☐ Diğer: ____
+18. Araçları/stoğu şu an nasıl takip ediyorsunuz? ☐ Defter ☐ Excel ☐ Telefon/not ☐ Program ☐ Aklımda
+19. Günün **en çok vaktinizi alan / en sinir bozucu** işi hangisi? ____________
+20. Bir program size **en çok hangi konuda** yardım etse işinizi gerçekten kolaylaştırır? ____________
 
-## D. Maliyet ve vergi
-
-14. Gümrük vergisi neyin üzerinden hesaplanıyor? ☐ Alış fiyatı  ☐ Gümrüğün/müşavirin biçtiği değer  ☐ Bilmiyorum
-15. Menşe (Japon / İngiliz) gümrük oranını değiştiriyor mu? ☐ Evet  ☐ Hayır
-16. Vergi oranlarını nereden / nasıl takip ediyorsunuz? ________________________
-17. Bir aracın toplam gümrüklü maliyetini önceden hesaplıyor musunuz? ☐ Evet, nasıl: ______  ☐ Hayır, tahmini
-
-## E. Fiyatlama ve kâr
-
-18. Satış fiyatını nasıl belirliyorsunuz? ☐ Maliyet + sabit kâr marjı  ☐ Piyasaya/araca göre  ☐ İkisi birlikte
-19. Araç başına hedeflediğiniz kâr ne kadar? ____________ (% veya rakam)
-20. "Bu araç kaça satılır"ı nereden biliyorsunuz?
-   ☐ Kendi geçmiş satışlarım  ☐ Rakip galeriler  ☐ İlan siteleri  ☐ Tecrübe/kafadan
-
-## F. Takas
-
-21. Satışlarınızın ne kadarı takaslı? ☐ Çoğu  ☐ Yarısı  ☐ Az  ☐ Takas almıyorum
-22. Takas aracına değeri nasıl biçiyorsunuz?
-   ☐ Kendi satacağım fiyattan geri sayarak  ☐ Piyasaya bakarak  ☐ Tecrübeyle/kafadan
-23. Takas aracına bakarken neye önem veriyorsunuz? ☐ Km  ☐ Yıl  ☐ Hasar  ☐ Marka/model talebi  ☐ Boya/değişen
-24. Takaslı satışta kâr/zararı nasıl takip ediyorsunuz? ________________________
-
-## G. Stok ve sermaye
-
-25. Bir araç kaç ay satılmazsa "elde kaldı" dersiniz? ____________ ay
-26. Şu an en uzun bekleyen aracınız kaç aydır duruyor? ____________
-27. En çok parayı nerede kaybediyorsunuz? (birden çok)
-   ☐ Bekleyen/elde kalan araç  ☐ Kur farkı  ☐ Takas  ☐ Yanlış alım  ☐ Tamir/hazırlık  ☐ Diğer: ______
-
-## H. Satış ve müşteri
-
-28. Müşteri bir araçla ilgilenince süreç nasıl işliyor? (kapora / rezerve / ödeme) ________________________
-29. Taksit / senet / banka kredisi oluyor mu? ☐ Evet  ☐ Hayır  ☐ Bazen
-30. Satış sözleşmesi / fatura nasıl kesiliyor? ________________________
-
-## I. Günlük iş ve en büyük dert
-
-31. Aracı şu an nasıl kaydediyorsunuz? ☐ Defter  ☐ Excel  ☐ Telefon/not  ☐ Program  ☐ Hiç
-32. Bir aracı sisteme girmek ne kadar sürüyor? ____________
-33. Günün en çok vaktinizi alan / en sinir bozucu işi hangisi? ________________________
-34. Bir program size en çok hangi konuda yardım etse işinizi kolaylaştırır? ________________________
+## G. Müşteri talebi ve satış
+21. Müşteri "şu model/bütçede araç arıyorum" dediğinde bunu bir yere **not ediyor** musunuz? ☐ Evet ☐ Hayır (→ gelen araçla eşleştirme özelliği buna bağlı)
+22. Satışta taksit / senet / banka kredisi oluyor mu? ☐ Evet ☐ Hayır ☐ Bazen
