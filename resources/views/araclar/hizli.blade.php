@@ -136,7 +136,7 @@
     </label>
 
     <label class="alan">
-        <span class="etk">Ödeme durumu *</span>
+        <span class="etk">Plaka / statü * <small style="color:var(--muted)">(yeni-plakasız = antrepoda, daha değerli)</small></span>
         <select name="odeme_durumu">
             @foreach (Vehicle::ODEME_DURUMLARI as $k => $t)
                 <option value="{{ $k }}" @selected(old('odeme_durumu','antrepo')===$k)>{{ $t }}</option>

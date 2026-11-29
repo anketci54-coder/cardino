@@ -77,7 +77,7 @@
                 <tr class="{{ $s['yaslanan'] ? 'yaslanan' : '' }}">
                     <td>
                         <a class="t" href="{{ route('araclar.show', $v) }}">{{ $v->title() }}</a>
-                        <div class="durum-k">{{ $v->label('origin') }} · <span class="rozet {{ $v->odeme_durumu }}">{{ $v->odemeDurumuLabel() }}</span></div>
+                        <div class="durum-k">{{ $v->label('origin') }} · <span class="rozet {{ $v->odeme_durumu }}">{{ $v->odeme_durumu === 'antrepo' ? 'Yeni · plakasız' : '2. el · plakalı' }}</span></div>
                     </td>
                     <td>{{ $v->label('status') }}</td>
                     <td class="num"><span class="gun-pill {{ $s['yaslanan'] ? 'kirmizi' : '' }}">{{ $s['gun'] }}</span></td>
@@ -90,5 +90,5 @@
         </table>
     @endif
 </section>
-<p class="muted" style="font-size:13px;margin-top:12px">Antrepo araçlarda gümrük + vergiler + ruhsat/plaka satışta ödenir; “bağlı sermaye” bunları içermez. Plakalı araçlarda tüm maliyet bağlıdır.</p>
+<p class="muted" style="font-size:13px;margin-top:12px">Yeni/plakasız (antrepo) araçlarda gümrük + vergiler + ruhsat/plaka satışta <strong>müşteri adına</strong> ödenir; “bağlı sermaye” bunları içermez. Araç galeri adına plakalanırsa piyasada “2. el”e düşer ve tüm maliyet bağlı sayılır.</p>
 @endsection

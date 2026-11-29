@@ -101,7 +101,7 @@
             </select>
         </div>
         <div>
-            <label for="odeme_durumu">Ödeme durumu</label>
+            <label for="odeme_durumu">Plaka / statü</label>
             <select id="odeme_durumu" name="odeme_durumu">
                 @foreach (\App\Models\Vehicle::ODEME_DURUMLARI as $key => $label)
                     <option value="{{ $key }}" @selected(old('odeme_durumu', $v->odeme_durumu ?? 'antrepo') === $key)>{{ $label }}</option>

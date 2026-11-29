@@ -30,8 +30,14 @@ class Vehicle extends Model
 
     public const TRANSMISSIONS = ['otomatik' => 'Otomatik', 'manuel' => 'Manuel'];
 
-    /** Ödeme durumu (antrepo modeli) */
-    public const ODEME_DURUMLARI = ['antrepo' => 'Antrepo — vergiler satışta', 'plakali' => 'Plakalı — ödendi'];
+    /**
+     * Araç plaka/statü durumu (KKTC antrepo modeli):
+     *  - antrepo: YENİ / plakasız — araç gümüklenmemiş, antrepoda bekliyor. Piyasada "yeni"
+     *    sayılır, daha değerlidir; vergiler satışta müşteri adına ödenir. (Varsayılan, istenen durum.)
+     *  - plakali: 2. EL / plakalı — araç kayıtlı/plakalı (takas, yerli 2. el ya da zorunlu kayıt).
+     *    Piyasada "2. el"e düşmüştür, değeri daha düşüktür; tüm maliyet ödenmiştir.
+     */
+    public const ODEME_DURUMLARI = ['antrepo' => 'Yeni · plakasız (antrepo)', 'plakali' => '2. el · plakalı'];
 
     /** Teşhirdeki araç "yaşlanan stok" sayılır (gün) */
     public const YASLANAN_GUN = 90;

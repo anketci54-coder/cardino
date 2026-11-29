@@ -25,9 +25,16 @@ Bu aşamada araç henüz gümrüklenmez; galerici cebinden şunları öder:
 
 → **Sistemdeki karşılığı: bağlı sermaye.** Kalemler: alış, açık artırma, iç nakliye, navlun, sigorta, Mersin, (hazırlık: tamir/boya/temizlik galeride).
 
+### "Yeni" = plakasız (kritik piyasa kuralı)
+- KKTC'de **"yeni" araç = plakasız (hiç kaydedilmemiş) araç.** Galeri aracı antrepoda plakasız tuttukça "yeni" statüsünde ve **daha değerli** satar.
+- Araç **galeri adına plakalanırsa** piyasada anında **"2. el / plakalı"ya düşer** ve değer kaybeder.
+- Bu yüzden galeri araç gelince **asla gümrüklemez/plakalamaz:** hem "yeni" değerini korur, hem nakdini gümrüğe bağlamaz.
+- Araç **satıldığında, doğrudan MÜŞTERİ adına** gümüklenip plakalanır. Galeri kendi adına plakalamaz.
+- Sistemde `odeme_durumu`: **antrepo = yeni/plakasız (istenen, değerli)**, **plakali = 2. el/plakalı (takas/yerli 2. el; değeri düşük).**
+
 ## Aşama 2 — Müşteriyle anlaşma → gümrükleme → plaka (SATIŞTA ödenen)
 
-Antrepo modelinde bu aşama araç satılınca yapılır (bazı galeriler gelir gelmez peşin yapar).
+Antrepo modelinde bu aşama araç satılınca, **müşteri adına** yapılır (galeri kendi adına plakalamaz).
 
 **Adımlar ve ödemeler (sıra)**
 1. **Gümrük beyannamesi** — lisanslı gümrük müşaviri/komisyoncu (deklarant) beyanname açar. → **komisyoncu ücreti**.
