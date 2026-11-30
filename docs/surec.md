@@ -25,6 +25,10 @@ Bu aşamada araç henüz gümrüklenmez; galerici cebinden şunları öder:
 
 → **Sistemdeki karşılığı: bağlı sermaye.** Kalemler: alış, açık artırma, iç nakliye, navlun, sigorta, Mersin, (hazırlık: tamir/boya/temizlik galeride).
 
+**Navlun (Kürşat):** Japonya için araç başı **≈ 1500 USD**. Sistemde `navlun_para`=USD + `navlun_direkt`=1500 olarak ayarlandı; motor canlı USD→GBP kurundan çeviriyor.
+
+**KKTC varışı (Kürşat):** Araç gelip gümrüğe inince galerici **o gün çıkarır** ve **çıkarırken hiçbir ödeme yapmaz**; liman dahil tüm KKTC masrafları (gümrük, FİF/fon, KDV, rıhtım, liman, ruhsat/plaka, komisyoncu) **satış/gümrükleme anında müşteri adına** ödenir. → Bağlı sermaye yalnızca varış öncesi kalemlerdir; model doğru.
+
 ### "Yeni" = plakasız (kritik piyasa kuralı)
 - KKTC'de **"yeni" araç = plakasız (hiç kaydedilmemiş) araç.** Galeri aracı antrepoda plakasız tuttukça "yeni" statüsünde ve **daha değerli** satar.
 - Araç **galeri adına plakalanırsa** piyasada anında **"2. el / plakalı"ya düşer** ve değer kaybeder.

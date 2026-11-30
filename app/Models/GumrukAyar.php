@@ -15,8 +15,9 @@ class GumrukAyar extends Model
     public const TANIMLAR = [
         'rihtim_orani' => 'Rıhtım resmi oranı (CIF %\'si)',
         'gkk_orani' => 'GKK (Güvenlik Kuvvetleri Fonu) oranı (CIF %\'si)',
-        'navlun_direkt' => 'Varsayılan navlun — doğrudan (Gazimağusa/Girne) (GBP)',
-        'navlun_mersin' => 'Varsayılan navlun — Mersin aktarmalı (GBP)',
+        'navlun_para' => 'Varsayılan navlun para birimi (ör. USD)',
+        'navlun_direkt' => 'Varsayılan navlun — doğrudan (Gazimağusa/Girne) (navlun para biriminde)',
+        'navlun_mersin' => 'Varsayılan navlun — Mersin aktarmalı (navlun para biriminde)',
         'sigorta_orani' => 'Sigorta oranı (araç değerinin %\'si)',
         'liman_ardiye' => 'Liman / ardiye / elleçleme (GBP)',
         'komisyoncu' => 'Komisyoncu ücreti (GBP)',

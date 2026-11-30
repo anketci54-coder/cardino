@@ -34,11 +34,21 @@ class MaliyetHesaplayici
             ? round((float) $gumrukGirdi * $kur, 2)
             : $degerFatura;
 
-        // 2) Navlun
+        // 2) Navlun. Kullanıcı girdisi GBP sayılır; varsayılan ise ayardaki para
+        //    biriminde tutulur (ör. Japonya navlunu USD) ve canlı kurdan GBP'ye çevrilir.
         $navlunGirdi = $data['navlun'] ?? null;
-        $navlun = $navlunGirdi !== null && $navlunGirdi !== ''
-            ? (float) $navlunGirdi
-            : GumrukAyar::sayi($data['rota'] === 'mersin' ? 'navlun_mersin' : 'navlun_direkt');
+        if ($navlunGirdi !== null && $navlunGirdi !== '') {
+            $navlun = (float) $navlunGirdi;
+        } else {
+            $navlunTutar = GumrukAyar::sayi($data['rota'] === 'mersin' ? 'navlun_mersin' : 'navlun_direkt');
+            $navlunPara = GumrukAyar::deger('navlun_para', 'USD');
+            $navlunKur = 1.0;
+            if ($navlunPara && $navlunPara !== Para::BASE) {
+                $r = (float) ExchangeRate::rateFor($navlunPara, $bugun);
+                $navlunKur = $r > 0 ? $r : 1.0;
+            }
+            $navlun = round($navlunTutar * $navlunKur, 2);
+        }
 
         // 3) Sigorta (gerçek değer üzerinden)
         $sigorta = round($degerFatura * GumrukAyar::sayi('sigorta_orani') / 100, 2);
