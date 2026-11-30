@@ -48,12 +48,17 @@ class TakasController extends Controller
         $riskYuzde = (float) ($data['risk'] ?? 0);
         $risk = round($satis * $riskYuzde / 100, 2);
 
-        $azami = round($satis - $hazirlik - $kar - $risk, 2);
+        $azami = round($satis - $hazirlik - $kar - $risk, 2);   // kâr + risk payı korunur
+        $karSiniri = round($satis - $hazirlik - $kar, 2);        // sadece hedef kâr korunur (risk yenmiş)
 
         // İsteğe bağlı: belirli bir takas değeri verilirse ortaya çıkan kâr
         $teklif = isset($data['teklif']) && $data['teklif'] !== null ? (float) $data['teklif'] : null;
         $teklifKar = $teklif !== null ? round($satis - $teklif - $hazirlik, 2) : null;
         $teklifMarj = ($teklif !== null && $satis > 0) ? round($teklifKar / $satis * 100, 2) : null;
+        $teklifDurum = null;
+        if ($teklif !== null) {
+            $teklifDurum = $teklif <= $azami ? 'iyi' : ($teklif <= $karSiniri ? 'dikkat' : 'koti');
+        }
 
         $sonuc = [
             'para' => $data['para'],
@@ -63,9 +68,11 @@ class TakasController extends Controller
             'risk' => $risk,
             'riskYuzde' => $riskYuzde,
             'azami' => $azami,
+            'karSiniri' => $karSiniri,
             'teklif' => $teklif,
             'teklifKar' => $teklifKar,
             'teklifMarj' => $teklifMarj,
+            'teklifDurum' => $teklifDurum,
             'baslik' => trim(($data['model_year'] ?? '').' '.($data['make'] ?? '').' '.($data['model'] ?? '')),
         ];
 

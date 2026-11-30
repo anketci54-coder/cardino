@@ -92,12 +92,17 @@
         </table>
 
         @if ($sonuc['teklif'] !== null)
-            <div class="teklif-kutu {{ $sonuc['teklifKar'] < $sonuc['kar'] ? 'koti' : '' }}">
+            <div class="teklif-kutu {{ $sonuc['teklifDurum'] === 'koti' ? 'koti' : '' }}">
                 <strong>{{ Para::format($sonuc['teklif'], $p) }} verirsen:</strong>
-                beklenen kârın <strong class="{{ $sonuc['teklifKar'] < 0 ? 'neg' : '' }}">{{ Para::format($sonuc['teklifKar'], $p) }}</strong>
+                kârın <strong class="{{ $sonuc['teklifKar'] < 0 ? 'neg' : '' }}">{{ Para::format($sonuc['teklifKar'], $p) }}</strong>
                 (%{{ rtrim(rtrim(number_format($sonuc['teklifMarj'],1,',','.'),'0'),',') }}).
-                @if ($sonuc['teklif'] > $sonuc['azami']) <span class="neg">Azami takasın üstünde — hedef kârın altına düşüyorsun.</span>
-                @else Hedef kârın korunuyor. @endif
+                @if ($sonuc['teklifDurum'] === 'iyi')
+                    Hedef kâr + risk payı korunuyor. ✓
+                @elseif ($sonuc['teklifDurum'] === 'dikkat')
+                    <span style="color:#92400e">Risk payına giriyorsun ama hedef kâr hâlâ duruyor.</span>
+                @else
+                    <span class="neg">Hedef kârın altına düşüyorsun.</span>
+                @endif
             </div>
         @endif
         <p class="muted" style="font-size:12px;margin:12px 0 0">Takas aracı yurt içi/plakalı (2. el) kabul edilir; ithalat/gümrük hesaba katılmaz. Marj ve risk payı ayardan değiştirilebilir.</p>
