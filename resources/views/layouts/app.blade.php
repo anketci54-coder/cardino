@@ -34,6 +34,7 @@
             <a href="{{ route('araclar.hizli') }}" @class(['on' => request()->routeIs('araclar.hizli')])>+ Hızlı giriş</a>
             <a href="{{ route('firsat.index') }}" @class(['on' => request()->routeIs('firsat.*')])>Fırsatlar</a>
             <a href="{{ route('stok.index') }}" @class(['on' => request()->routeIs('stok.*')])>Sermaye</a>
+            <a href="{{ route('takas.form') }}" @class(['on' => request()->routeIs('takas.*')])>Takas</a>
             <a href="{{ route('maliyet.hesapla') }}" @class(['on' => request()->routeIs('maliyet.*')])>Maliyet hesapla</a>
             @if (auth()->user()->isAdmin())
                 <a href="{{ route('yonetim.index') }}" @class(['on' => request()->routeIs('yonetim.*')])>Yönetim</a>
