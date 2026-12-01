@@ -22,15 +22,26 @@ use Illuminate\Support\Facades\Http;
  */
 class PiyasaTara extends Command
 {
-    protected $signature = 'cardino:piyasa-tara {site?} {--limit=0} {--yaz}';
+    protected $signature = 'cardino:piyasa-tara {site?} {--limit=0} {--yaz} {--bekle=2}';
 
     protected $description = 'KKTC ilan sitelerinden halka açık araç+fiyat toplar (robots dostu, kişisel veri yok)';
 
     private const UA = 'Mozilla/5.0 (compatible; CardinoBot/1.0; +https://cardino.space/bot)';
 
-    /** İzin doğrulanmış siteler. kktcarabam YOK (bizi robots'ta yasaklamış). */
+    /**
+     * İzin doğrulanmış siteler. robots.txt'ye göre:
+     *  - galerimplus: açıkça İZİNLİ `facebook-catalog.xml` feed'i.
+     *  - kktcarabam: genel kural (User-agent: *) Allow:/ + Content-Signal ai-train=no,use=reference.
+     *    Biz AI eğitmiyoruz (sadece medyan fiyat = referans), CardinoBot olarak geliyoruz,
+     *    ClaudeBot taklidi yok → `*` kuralına uygun. Sitemap üzerinden, düşük hızda.
+     */
     private array $siteler = [
         'galerimplus' => ['tip' => 'feed', 'feed' => 'https://www.galerimplus.com/api/facebook-catalog.xml'],
+        'kktcarabam' => ['tip' => 'listing', 'desen' => '/ilan/', 'sitemaps' => [
+            'https://www.kktcarabam.com/sitemaps/listings-1.xml',
+            'https://www.kktcarabam.com/sitemaps/listings-2.xml',
+            'https://www.kktcarabam.com/sitemaps/listings-3.xml',
+        ]],
     ];
 
     public function handle(): int
@@ -47,10 +58,163 @@ class PiyasaTara extends Command
             $this->info("== {$ad} ==");
             if (($cfg['tip'] ?? '') === 'feed') {
                 $this->feedTara($ad, $cfg['feed']);
+            } elseif (($cfg['tip'] ?? '') === 'listing') {
+                $this->listingTara($ad, $cfg);
             }
         }
 
         return self::SUCCESS;
+    }
+
+    /** Sitemap'ten ilan URL'leri → her ilandan ld+json (düşük hız). */
+    private function listingTara(string $ad, array $cfg): void
+    {
+        $limit = (int) $this->option('limit');
+        $bekle = max(1, (int) $this->option('bekle'));
+
+        // 1) sitemap'lerden ilan URL'lerini topla
+        $urller = [];
+        foreach ($cfg['sitemaps'] as $sm) {
+            try {
+                $xml = Http::withHeaders(['User-Agent' => self::UA])->timeout(30)->get($sm)->body();
+            } catch (\Throwable $e) {
+                continue;
+            }
+            if (preg_match_all('#<loc>([^<]+)</loc>#i', $xml, $m)) {
+                foreach ($m[1] as $u) {
+                    if (stripos($u, $cfg['desen']) !== false) {
+                        $urller[trim($u)] = true;
+                    }
+                }
+            }
+            if ($limit > 0 && count($urller) >= $limit) {
+                break;
+            }
+        }
+        $urller = array_keys($urller);
+        if ($limit > 0) {
+            $urller = array_slice($urller, 0, $limit);
+        }
+        $this->line('  ilan URL: '.count($urller).' · bekleme '.$bekle.'sn');
+
+        $islenen = 0;
+        $yazilan = 0;
+        $ornek = [];
+        foreach ($urller as $url) {
+            try {
+                $r = Http::withHeaders(['User-Agent' => self::UA])->timeout(20)->get($url);
+                if ($r->ok()) {
+                    $arac = $this->ilandanArac($r->body(), $url);
+                    if ($arac) {
+                        $islenen++;
+                        if ($this->option('yaz')) {
+                            $this->yaz($ad, $arac);
+                            $yazilan++;
+                        } elseif (count($ornek) < 15) {
+                            $ornek[] = sprintf('  %-30s %s · %skm → %s %s',
+                                mb_substr($arac['make'].' '.$arac['model'], 0, 30), $arac['model_year'] ?? '—',
+                                number_format($arac['mileage_km'] ?? 0, 0, ',', '.'),
+                                number_format($arac['price'], 0, ',', '.'), $arac['currency']);
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {
+                // tek ilan hatası taramayı durdurmaz
+            }
+            sleep($bekle); // düşük hız — siteyi yormayalım
+        }
+
+        foreach ($ornek as $o) {
+            $this->line($o);
+        }
+        $this->line("  işlenen: {$islenen}".($this->option('yaz') ? " · yazılan: {$yazilan}" : ' (deneme)'));
+    }
+
+    /** İlan sayfasının ld+json'undan araç+fiyat çıkarır (kişisel veri yok). */
+    private function ilandanArac(string $html, string $url): ?array
+    {
+        $acc = [];
+        if (preg_match_all('#<script[^>]+application/ld\+json[^>]*>(.*?)</script>#is', $html, $mm)) {
+            foreach ($mm[1] as $blob) {
+                $data = json_decode(trim($blob), true);
+                if (! is_array($data)) {
+                    continue;
+                }
+                foreach ($this->duzlestir($data) as $d) {
+                    $t = $d['@type'] ?? '';
+                    $t = is_array($t) ? implode(',', $t) : (string) $t;
+                    if (! preg_match('/Car|Vehicle|Product|Motorcycle/i', $t)) {
+                        continue;
+                    }
+                    $marka = $d['brand'] ?? $d['manufacturer'] ?? null;
+                    $acc['make'] = $acc['make'] ?? $this->metin(is_array($marka) ? ($marka['name'] ?? '') : $marka);
+                    $acc['adi'] = $acc['adi'] ?? $this->metin($d['name'] ?? '');
+                    $acc['model_year'] = $acc['model_year'] ?? $this->yil((string) ($d['vehicleModelDate'] ?? $d['productionDate'] ?? ''));
+                    $od = $d['mileageFromOdometer'] ?? null;
+                    $acc['mileage_km'] = $acc['mileage_km'] ?? $this->sayi(is_array($od) ? ($od['value'] ?? null) : $od);
+                    $teklif = $d['offers'] ?? null;
+                    $teklif = is_array($teklif) && isset($teklif[0]) ? $teklif[0] : $teklif;
+                    if (is_array($teklif)) {
+                        $acc['price'] = $acc['price'] ?? $this->sayi($teklif['price'] ?? null);
+                        $acc['currency'] = $acc['currency'] ?? $this->paraKodu((string) ($teklif['priceCurrency'] ?? ''));
+                    }
+                }
+            }
+        }
+
+        $make = $this->metin($acc['make'] ?? '');
+        $adi = $this->metin($acc['adi'] ?? '');
+        // model = isimden yıl/"Model"/marka çıkarılmış hali
+        $model = preg_replace('/\b(19|20)\d{2}\b/', '', $adi);
+        $model = preg_replace('/\bmodel\b/iu', '', $model);
+        if ($make !== '') {
+            $model = str_ireplace($make, '', $model);
+        }
+        $model = $this->metin($model);
+        $fiyat = (float) ($acc['price'] ?? 0);
+        $para = $acc['currency'] ?? 'GBP';
+
+        if ($make === '' || $model === '' || $fiyat <= 0 || $para !== 'GBP' || $fiyat < 500 || $fiyat > 500000) {
+            return null;
+        }
+
+        return [
+            'harici_id' => $this->ilanId($url),
+            'make' => mb_substr($make, 0, 50),
+            'model' => mb_substr($model, 0, 80),
+            'model_year' => $acc['model_year'] ?? null,
+            'mileage_km' => ($acc['mileage_km'] ?? 0) ?: null,
+            'fuel' => null,
+            'price' => $fiyat,
+            'currency' => 'GBP',
+        ];
+    }
+
+    private function ilanId(string $url): string
+    {
+        return preg_match('#/ilan/(\d+)#', $url, $m) ? $m[1] : md5($url);
+    }
+
+    /** ld+json ağacını (nesne / dizi / @graph) düz listeye açar. */
+    private function duzlestir(array $data): array
+    {
+        $out = [];
+        $yig = (isset($data['@type']) || isset($data['@graph'])) ? [$data] : array_values($data);
+        foreach ($yig as $d) {
+            if (! is_array($d)) {
+                continue;
+            }
+            $out[] = $d;
+            if (isset($d['@graph']) && is_array($d['@graph'])) {
+                foreach ($d['@graph'] as $g) {
+                    if (is_array($g)) {
+                        $out[] = $g;
+                    }
+                }
+            }
+        }
+
+        return $out;
     }
 
     private function feedTara(string $ad, string $feedUrl): void
