@@ -113,6 +113,15 @@ class PiyasaTara extends Command
         if ($make === '' || $model === '' || $fiyat <= 0) {
             return null;
         }
+        // v1: sadece GBP. KKTC araç piyasası sterlin; TRY etiketli kayıtlar genelde
+        // kiralık/yanlış fiyat (ör. 2022 RAV4 = 29.900 TRY) → arşivi kirletmesin.
+        if ($para !== 'GBP') {
+            return null;
+        }
+        // Sterlin satış aralığı dışı aşırı değerleri ele (veri hatası koruması)
+        if ($fiyat < 500 || $fiyat > 500000) {
+            return null;
+        }
 
         // yıl: başlıktaki 4 haneli, yoksa custom_number_0
         $yil = $this->yil($baslik);
