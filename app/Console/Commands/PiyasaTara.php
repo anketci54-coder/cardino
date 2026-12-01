@@ -29,19 +29,14 @@ class PiyasaTara extends Command
     private const UA = 'Mozilla/5.0 (compatible; CardinoBot/1.0; +https://cardino.space/bot)';
 
     /**
-     * İzin doğrulanmış siteler. robots.txt'ye göre:
+     * İzin doğrulanmış siteler.
      *  - galerimplus: açıkça İZİNLİ `facebook-catalog.xml` feed'i.
-     *  - kktcarabam: genel kural (User-agent: *) Allow:/ + Content-Signal ai-train=no,use=reference.
-     *    Biz AI eğitmiyoruz (sadece medyan fiyat = referans), CardinoBot olarak geliyoruz,
-     *    ClaudeBot taklidi yok → `*` kuralına uygun. Sitemap üzerinden, düşük hızda.
+     *  - kktcarabam DIŞARIDA: robots.txt'de ClaudeBot/anthropic-ai'yi (Anthropic botlarını)
+     *    açıkça yasaklamış; sağlayıcımız isimle "hayır" demiş → toplanmaz.
+     * (listing adaptörü, izin veren sitemap tabanlı siteler —ör. kktcar— için hazır durur.)
      */
     private array $siteler = [
         'galerimplus' => ['tip' => 'feed', 'feed' => 'https://www.galerimplus.com/api/facebook-catalog.xml'],
-        'kktcarabam' => ['tip' => 'listing', 'desen' => '/ilan/', 'sitemaps' => [
-            'https://www.kktcarabam.com/sitemaps/listings-1.xml',
-            'https://www.kktcarabam.com/sitemaps/listings-2.xml',
-            'https://www.kktcarabam.com/sitemaps/listings-3.xml',
-        ]],
     ];
 
     public function handle(): int
