@@ -33,8 +33,19 @@
     taramaz, arka planda gezmez. (Mevcut Cardino Yakala böyle çalışır.)
   - **Kendi havuzumuz:** galerilerin gerçekten baktığı/aldığı araçlar birikince, bu
     zaten güçlü ve bize ait veridir — anonim kullanılır.
-  - **Toplu dış veri istenirse:** o açık artırma eviyle **resmi API / bayi feed'i /
-    veri anlaşması / ortaklık.** Para kazandıran, banlanmayan, sürdürülebilir yol budur.
+  - **Yurtdışı açık artırma evleri için** toplu veri: yalnızca **resmi API / bayi feed'i /
+    anlaşma**. Üye oturumundan süpürme YOK (hesap banı + itibar riski).
+
+### 2b. KKTC yerel ilan siteleri (Motor 2 verisi) — ayrı durum
+- Yerel ilan siteleri (kktcarabam vb.) **API/veri satışı sunmuyor**; anlaşma yolu pratik değil.
+  Üye oturumu da gerektirmiyorlar — fiyatlar **halka açık** sayfalarda.
+- Bu yüzden yerel **asking** fiyatlarını **sorumlu** şekilde toplarız:
+  - Yalnızca **araç + fiyat** (marka, model, yıl, km, fiyat). **Satıcının adı/telefonu/kişisel
+    bilgisi ASLA alınmaz** — şemada sütunu bile yok.
+  - **Düşük hız** (siteyi yormadan), içerik **kopyalanmaz/yeniden yayınlanmaz**; yalnızca
+    anonim toplam istatistik (medyan/min/max) üretilir.
+- Bu, üye-oturumu süpürmeden tamamen farklıdır: halka açık fiyat noktaları, kişisel veri yok,
+  yeniden yayın yok. Amaç yerel piyasa değeri çıpası (takas + satış fiyatı).
 
 ## 3. "Doğru satış fiyatı" özelliği bunun üstüne kurulur
 
