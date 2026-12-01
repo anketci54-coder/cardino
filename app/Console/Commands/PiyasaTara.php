@@ -37,6 +37,8 @@ class PiyasaTara extends Command
      */
     private array $siteler = [
         'galerimplus' => ['tip' => 'feed', 'feed' => 'https://www.galerimplus.com/api/facebook-catalog.xml'],
+        'kktcar' => ['tip' => 'listing', 'desen' => '/listing/', 'haric' => ['/en/', '/ru/'],
+            'sitemaps' => ['https://kktcar.com/sitemaps/sitemap/listings.xml']],
     ];
 
     public function handle(): int
@@ -77,7 +79,17 @@ class PiyasaTara extends Command
             }
             if (preg_match_all('#<loc>([^<]+)</loc>#i', $xml, $m)) {
                 foreach ($m[1] as $u) {
-                    if (stripos($u, $cfg['desen']) !== false) {
+                    if (stripos($u, $cfg['desen']) === false) {
+                        continue;
+                    }
+                    $atla = false;
+                    foreach (($cfg['haric'] ?? []) as $h) {
+                        if (stripos($u, $h) !== false) {
+                            $atla = true;
+                            break;
+                        }
+                    }
+                    if (! $atla) {
                         $urller[trim($u)] = true;
                     }
                 }
@@ -187,7 +199,14 @@ class PiyasaTara extends Command
 
     private function ilanId(string $url): string
     {
-        return preg_match('#/ilan/(\d+)#', $url, $m) ? $m[1] : md5($url);
+        if (preg_match('#/ilan/(\d+)#', $url, $m)) {
+            return $m[1];
+        }
+        if (preg_match('#/listing/([^/?]+)#', $url, $m)) {
+            return $m[1];
+        }
+
+        return md5($url);
     }
 
     /** ld+json ağacını (nesne / dizi / @graph) düz listeye açar. */
