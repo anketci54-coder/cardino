@@ -8,6 +8,7 @@ use App\Models\VehicleCost;
 use App\Support\FirsatDegerlendirici;
 use App\Support\MaliyetHesaplayici;
 use App\Support\Para;
+use App\Support\PiyasaFiyat;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -62,7 +63,9 @@ class FirsatController extends Controller
             'fuel', 'usage', 'buy_price', 'buy_currency', 'customs_value', 'shipping', 'expected_sale',
         ]));
 
-        return view('firsat.show', ['firsat' => $firsat, 'sonuc' => $sonuc]);
+        $piyasa = PiyasaFiyat::bul((string) $firsat->make, (string) $firsat->model, $firsat->model_year);
+
+        return view('firsat.show', ['firsat' => $firsat, 'sonuc' => $sonuc, 'piyasa' => $piyasa]);
     }
 
     public function destroy(Firsat $firsat): RedirectResponse

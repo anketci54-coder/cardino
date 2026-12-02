@@ -84,6 +84,8 @@
     <div class="hero"><img src="{{ route('dosya.goster', [$v, $heroFoto]) }}" alt="{{ $v->title() }}" loading="lazy"></div>
 @endif
 
+@include('partials.piyasa')
+
 <div class="grid2">
     <section class="panel box">
         <h2>Araç bilgileri</h2>

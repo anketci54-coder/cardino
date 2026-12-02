@@ -72,6 +72,8 @@
     <div class="kutu"><div class="k">5 yaş sınırı</div><div class="v" style="font-size:18px">{{ optional($firsat->import_deadline)->format('d.m.Y') }}@if($firsat->importable && $sonuc['gunKalan']!==null)<span style="font-size:13px;color:var(--muted)"> · {{ $sonuc['gunKalan'] }} gün</span>@endif</div></div>
 </div>
 
+@include('partials.piyasa')
+
 <div class="grid2">
     <section class="panel box">
         <h2>Gümrüklü maliyet dökümü</h2>

@@ -10,6 +10,7 @@ use App\Models\VehicleFile;
 use App\Support\MaliyetHesaplayici;
 use App\Support\Mense;
 use App\Support\Para;
+use App\Support\PiyasaFiyat;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -299,6 +300,7 @@ class AracController extends Controller
         return view('araclar.show', [
             'vehicle' => $arac->load(['gallery', 'costs' => fn ($q) => $q->orderBy('spent_on')->orderBy('id'), 'files']),
             'rates' => \App\Models\ExchangeRate::latest(),
+            'piyasa' => PiyasaFiyat::bul((string) $arac->make, (string) $arac->model, $arac->model_year),
         ]);
     }
 

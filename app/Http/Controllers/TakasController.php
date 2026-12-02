@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\GumrukAyar;
 use App\Support\Para;
+use App\Support\PiyasaFiyat;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -76,8 +77,13 @@ class TakasController extends Controller
             'baslik' => trim(($data['model_year'] ?? '').' '.($data['make'] ?? '').' '.($data['model'] ?? '')),
         ];
 
+        $piyasa = (! empty($data['make']) && ! empty($data['model']))
+            ? PiyasaFiyat::bul($data['make'], $data['model'], $data['model_year'] ?? null)
+            : null;
+
         return view('takas.index', [
             'sonuc' => $sonuc,
+            'piyasa' => $piyasa,
             'varsayilanMarj' => GumrukAyar::sayi('kar_marji', 15),
         ]);
     }

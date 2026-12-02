@@ -73,6 +73,8 @@
     <button class="hesapla" type="submit">Değerle</button>
 </form>
 
+@include('partials.piyasa')
+
 @if ($sonuc)
     @php $p = $sonuc['para']; @endphp
     <section class="panel sonuc">
