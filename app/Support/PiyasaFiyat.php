@@ -33,12 +33,37 @@ class PiyasaFiyat
             ? [[$year - 1, $year + 1, $year.' ±1'], [$year - 2, $year + 2, $year.' ±2'], [null, null, 'tüm yıllar']]
             : [[null, null, 'tüm yıllar']];
 
+        // 1) Model baştan-eşleşmesi (varyant ya da seri adı)
         $sonVeri = ['satis' => [], 'ilan' => [], 'kapsam' => null];
         foreach ($denemeler as [$altYil, $ustYil, $etiket]) {
             $veri = self::topla($make, $model, $altYil, $ustYil, $plaka);
             $sonVeri = $veri + ['kapsam' => $etiket];
             if (count($veri['satis']) + count($veri['ilan']) >= 3) {
                 break;
+            }
+        }
+
+        // 2) Az çıktıysa seriye düş: "E320d" → E serisi ortalaması
+        $seri = self::seriCikar($model);
+        $adaylar = [];
+        if ($seri !== '' && $seri !== self::norm($model)) {
+            $adaylar[] = $seri;
+            if (ctype_digit($seri) && strlen($seri) >= 2) {
+                $adaylar[] = $seri[0]; // BMW/benzeri: "320" → "3" serisi
+            }
+        }
+        if (count($sonVeri['satis']) + count($sonVeri['ilan']) < 3) {
+            foreach ($adaylar as $aday) {
+                foreach ($denemeler as [$altYil, $ustYil, $etiket]) {
+                    $veri = self::topla($make, $model, $altYil, $ustYil, $plaka, $aday);
+                    $toplam = count($veri['satis']) + count($veri['ilan']);
+                    if ($toplam > count($sonVeri['satis']) + count($sonVeri['ilan'])) {
+                        $sonVeri = $veri + ['kapsam' => mb_strtoupper($aday).' serisi · '.$etiket];
+                    }
+                    if ($toplam >= 3) {
+                        break 2;
+                    }
+                }
             }
         }
 
@@ -69,9 +94,26 @@ class PiyasaFiyat
 
     private const MODEL_SQL = "REPLACE(REPLACE(REPLACE(LOWER(model),' ',''),'-',''),'.','')";
 
+    // Modelin ilk kelimesi (seri): "C 220 d" → "c", "GLC Coupe" → "glc", "3 Serisi" → "3"
+    private const FIRST_TOKEN_SQL = "REPLACE(REPLACE(LOWER(SUBSTRING_INDEX(model,' ',1)),'-',''),'.','')";
+
     private static function norm(string $s): string
     {
         return preg_replace('/[\s.\-_]/u', '', mb_strtolower(trim($s)));
+    }
+
+    /** Varyanttan seri kökünü çıkarır: "C220d"→"c", "GLC300"→"glc", "320d"→"320". */
+    private static function seriCikar(string $model): string
+    {
+        $q = self::norm($model);
+        if (preg_match('/^[a-z]+/u', $q, $m)) {
+            return $m[0];
+        }
+        if (preg_match('/^\d+/', $q, $m)) {
+            return $m[0];
+        }
+
+        return '';
     }
 
     /**
@@ -80,15 +122,20 @@ class PiyasaFiyat
      * uyar; "GLC 220d" yanlışlıkla eşleşmez (baştan değil). Seri seçilirse ("C Serisi")
      * o serinin tüm kayıtları toplanır.
      */
-    private static function topla(string $make, string $model, ?int $altYil, ?int $ustYil, ?string $plaka): array
+    private static function topla(string $make, string $model, ?int $altYil, ?int $ustYil, ?string $plaka, ?string $seri = null): array
     {
         $nmake = self::norm($make);
         $nmodel = self::norm($model);
 
+        // $seri verilirse modelin ilk kelimesine (seri) eşle; yoksa baştan-eşleşme
+        $modelKosul = fn ($q) => $seri !== null
+            ? $q->whereRaw(self::FIRST_TOKEN_SQL.' = ?', [$seri])
+            : $q->whereRaw(self::MODEL_SQL.' LIKE ?', [$nmodel.'%']);
+
         $satis = Vehicle::withoutGlobalScopes()
             ->whereNotNull('sale_base')
             ->whereRaw(self::MAKE_SQL.' = ?', [$nmake])
-            ->whereRaw(self::MODEL_SQL.' LIKE ?', [$nmodel.'%'])
+            ->tap($modelKosul)
             ->when($altYil, fn ($q) => $q->whereBetween('model_year', [$altYil, $ustYil]))
             ->pluck('sale_base')
             ->map(fn ($v) => (float) $v)
@@ -99,7 +146,7 @@ class PiyasaFiyat
             ->where('tur', 'ilan')
             ->whereNotNull('price_gbp')
             ->whereRaw(self::MAKE_SQL.' = ?', [$nmake])
-            ->whereRaw(self::MODEL_SQL.' LIKE ?', [$nmodel.'%'])
+            ->tap($modelKosul)
             ->when($altYil, fn ($q) => $q->whereBetween('model_year', [$altYil, $ustYil]))
             ->when($plaka, fn ($q) => $q->where('plaka_durumu', $plaka))
             ->pluck('price_gbp')
