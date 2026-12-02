@@ -37,7 +37,7 @@
     @csrf
     <div class="ikili">
         <label><span class="etk">Marka *</span><input name="make" list="markalar" value="{{ old('make', $girdi['make'] ?? '') }}" placeholder="Toyota" required></label>
-        <label><span class="etk">Model *</span><input name="model" value="{{ old('model', $girdi['model'] ?? '') }}" placeholder="Corolla" required></label>
+        <label><span class="etk">Model *</span><input name="model" list="modeller" autocomplete="off" value="{{ old('model', $girdi['model'] ?? '') }}" placeholder="markayı yazınca çıkar" required></label>
     </div>
     <div class="ikili">
         <label><span class="etk">Yıl</span><input name="model_year" type="number" inputmode="numeric" value="{{ old('model_year', $girdi['model_year'] ?? '') }}" placeholder="2018"></label>
@@ -72,4 +72,27 @@
         <option value="{{ $m }}">
     @endforeach
 </datalist>
+<datalist id="modeller"></datalist>
+<script>
+(function () {
+    var mk = document.querySelector('input[name=make]');
+    var dl = document.getElementById('modeller');
+    if (!mk || !dl) return;
+    var son = '';
+    function yukle() {
+        var v = mk.value.trim();
+        if (v.length < 2 || v === son) return;
+        son = v;
+        fetch(@json(route('takas.modeller')) + '?make=' + encodeURIComponent(v))
+            .then(function (r) { return r.json(); })
+            .then(function (list) {
+                dl.innerHTML = (list || []).map(function (m) {
+                    return '<option value="' + String(m).replace(/"/g, '&quot;') + '">';
+                }).join('');
+            }).catch(function () {});
+    }
+    mk.addEventListener('change', yukle);
+    mk.addEventListener('blur', yukle);
+})();
+</script>
 @endsection

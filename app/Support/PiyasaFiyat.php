@@ -64,26 +64,42 @@ class PiyasaFiyat
         ];
     }
 
-    /** Eşleşen fiyatları (GBP) iki kaynaktan toplar: gerçek satışlar + ilan arşivi. */
+    // Boşluk/çizgi/nokta duyarsız karşılaştırma için SQL ve PHP normalizasyonu.
+    private const MAKE_SQL = "REPLACE(REPLACE(LOWER(make),' ',''),'-','')";
+
+    private const MODEL_SQL = "REPLACE(REPLACE(REPLACE(LOWER(model),' ',''),'-',''),'.','')";
+
+    private static function norm(string $s): string
+    {
+        return preg_replace('/[\s.\-_]/u', '', mb_strtolower(trim($s)));
+    }
+
+    /**
+     * Eşleşen fiyatları (GBP) iki kaynaktan toplar: gerçek satışlar + ilan arşivi.
+     * Marka tam (normalize), model BAŞTAN eşleşir (normalize) — "C220d" → "C 220 d"ye
+     * uyar; "GLC 220d" yanlışlıkla eşleşmez (baştan değil). Seri seçilirse ("C Serisi")
+     * o serinin tüm kayıtları toplanır.
+     */
     private static function topla(string $make, string $model, ?int $altYil, ?int $ustYil, ?string $plaka): array
     {
-        // 1) Kendi gerçek satışlarımız (galeri-üstü, yalnızca sayı+tutar çıkar)
+        $nmake = self::norm($make);
+        $nmodel = self::norm($model);
+
         $satis = Vehicle::withoutGlobalScopes()
             ->whereNotNull('sale_base')
-            ->whereRaw('LOWER(make) = ?', [$make])
-            ->whereRaw('LOWER(model) LIKE ?', ['%'.$model.'%'])
+            ->whereRaw(self::MAKE_SQL.' = ?', [$nmake])
+            ->whereRaw(self::MODEL_SQL.' LIKE ?', [$nmodel.'%'])
             ->when($altYil, fn ($q) => $q->whereBetween('model_year', [$altYil, $ustYil]))
             ->pluck('sale_base')
             ->map(fn ($v) => (float) $v)
             ->filter(fn ($v) => $v > 0)
             ->values()->all();
 
-        // 2) Piyasa arşivi (ilan fiyatları)
         $ilan = PiyasaKayit::query()
             ->where('tur', 'ilan')
             ->whereNotNull('price_gbp')
-            ->whereRaw('LOWER(make) = ?', [$make])
-            ->whereRaw('LOWER(model) LIKE ?', ['%'.$model.'%'])
+            ->whereRaw(self::MAKE_SQL.' = ?', [$nmake])
+            ->whereRaw(self::MODEL_SQL.' LIKE ?', [$nmodel.'%'])
             ->when($altYil, fn ($q) => $q->whereBetween('model_year', [$altYil, $ustYil]))
             ->when($plaka, fn ($q) => $q->where('plaka_durumu', $plaka))
             ->pluck('price_gbp')

@@ -53,6 +53,7 @@ Route::middleware('auth')->group(function () {
     Route::get('stok', [StokController::class, 'index'])->name('stok.index');
 
     Route::get('takas', [TakasController::class, 'form'])->name('takas.form');
+    Route::get('takas/modeller', [TakasController::class, 'modeller'])->name('takas.modeller');
     Route::post('takas', [TakasController::class, 'hesapla'])->name('takas.hesapla');
 
     Route::get('firsatlar', [FirsatController::class, 'index'])->name('firsat.index');

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PiyasaKayit;
 use App\Support\PiyasaFiyat;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -32,5 +34,25 @@ class TakasController extends Controller
         $piyasa = PiyasaFiyat::bul($data['make'], $data['model'], $data['model_year'] ?? null);
 
         return view('takas.index', ['piyasa' => $piyasa, 'girdi' => $data]);
+    }
+
+    /** Seçilen markanın arşivdeki gerçek modelleri (en çok ilandan aza) — otomatik öneri için. */
+    public function modeller(Request $request): JsonResponse
+    {
+        $make = trim((string) $request->query('make'));
+        if (mb_strlen($make) < 2) {
+            return response()->json([]);
+        }
+        $nmake = preg_replace('/[\s.\-_]/u', '', mb_strtolower($make));
+
+        $models = PiyasaKayit::query()
+            ->whereRaw("REPLACE(REPLACE(LOWER(make),' ',''),'-','') = ?", [$nmake])
+            ->selectRaw('model, count(*) as c')
+            ->groupBy('model')
+            ->orderByDesc('c')
+            ->limit(40)
+            ->pluck('model');
+
+        return response()->json($models);
     }
 }
