@@ -61,7 +61,7 @@
         <section class="panel box fiyat-kart bos">
             <div class="baslik">{{ $b }}</div>
             <div class="medyan">Yeterli veri yok</div>
-            <div class="alt">Bu model için havuzda henüz yeterli ilan yok; veri biriktikçe gelecek.</div>
+            <div class="alt">Bu yazımla kayıt bulunamadı. <strong>Model kutusuna dokun</strong> — markana göre arşivdeki gerçek yazımlar çıkar (ör. “C Serisi”, “GLC”), onu seç. Yine çıkmazsa veri biriktikçe gelecek.</div>
         </section>
     @endif
 @endisset
