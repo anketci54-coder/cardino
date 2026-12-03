@@ -20,7 +20,7 @@ class PiyasaFiyat
      * @return array{yeterli:bool,adet:int,gercek_satis:int,medyan:?float,min:?float,
      *               max:?float,ortalama:?float,guven:string,kapsam:?string}
      */
-    public static function bul(string $make, string $model, ?int $year = null, ?string $plaka = null): array
+    public static function bul(string $make, string $model, ?int $year = null, ?string $plaka = null, ?int $km = null): array
     {
         $make = mb_strtolower(trim($make));
         $model = mb_strtolower(trim($model));
@@ -68,24 +68,39 @@ class PiyasaFiyat
         }
 
         $gercek = $sonVeri['satis'];
-        $hepsi = array_merge($sonVeri['satis'], $sonVeri['ilan']);
-        $adet = count($hepsi);
+        $satirlar = array_merge($sonVeri['satis'], $sonVeri['ilan']);
+        $adet = count($satirlar);
         if ($adet === 0) {
             return self::bos();
         }
 
-        sort($hepsi);
+        $fiyatlar = array_column($satirlar, 'p');
+        sort($fiyatlar);
+        $medyan = self::medyan($fiyatlar);
+
+        // Km ayarı: aracın km'i, eşleşen setin ortanca km'inden düşükse değer yukarı, yüksekse aşağı
+        $kmMedyan = null;
+        $kmAyarli = null;
+        $kmler = array_values(array_filter(array_map(fn ($r) => $r['km'], $satirlar), fn ($k) => $k !== null && $k > 0));
+        if ($km !== null && $km > 0 && count($kmler) >= 3) {
+            sort($kmler);
+            $kmMedyan = (int) self::medyan(array_map('floatval', $kmler));
+            $oran = max(-0.25, min(0.25, (($kmMedyan - $km) / 10000) * 0.025)); // 10.000 km ≈ %2,5, en çok ±%25
+            $kmAyarli = round($medyan * (1 + $oran), 2);
+        }
 
         return [
             'yeterli' => true,
             'adet' => $adet,
             'gercek_satis' => count($gercek),
-            'medyan' => self::medyan($hepsi),
-            'min' => round($hepsi[0], 2),
-            'max' => round($hepsi[$adet - 1], 2),
-            'ortalama' => round(array_sum($hepsi) / $adet, 2),
+            'medyan' => $medyan,
+            'min' => round($fiyatlar[0], 2),
+            'max' => round($fiyatlar[$adet - 1], 2),
+            'ortalama' => round(array_sum($fiyatlar) / $adet, 2),
             'guven' => self::guven($adet, count($gercek)),
             'kapsam' => $sonVeri['kapsam'],
+            'km_medyan' => $kmMedyan,
+            'km_ayarli' => $kmAyarli,
         ];
     }
 
@@ -137,9 +152,9 @@ class PiyasaFiyat
             ->whereRaw(self::MAKE_SQL.' = ?', [$nmake])
             ->tap($modelKosul)
             ->when($altYil, fn ($q) => $q->whereBetween('model_year', [$altYil, $ustYil]))
-            ->pluck('sale_base')
-            ->map(fn ($v) => (float) $v)
-            ->filter(fn ($v) => $v > 0)
+            ->get(['sale_base', 'mileage_km'])
+            ->map(fn ($r) => ['p' => (float) $r->sale_base, 'km' => $r->mileage_km])
+            ->filter(fn ($r) => $r['p'] > 0)
             ->values()->all();
 
         $ilan = PiyasaKayit::query()
@@ -149,9 +164,9 @@ class PiyasaFiyat
             ->tap($modelKosul)
             ->when($altYil, fn ($q) => $q->whereBetween('model_year', [$altYil, $ustYil]))
             ->when($plaka, fn ($q) => $q->where('plaka_durumu', $plaka))
-            ->pluck('price_gbp')
-            ->map(fn ($v) => (float) $v)
-            ->filter(fn ($v) => $v > 0)
+            ->get(['price_gbp', 'mileage_km'])
+            ->map(fn ($r) => ['p' => (float) $r->price_gbp, 'km' => $r->mileage_km])
+            ->filter(fn ($r) => $r['p'] > 0)
             ->values()->all();
 
         return ['satis' => $satis, 'ilan' => $ilan];
@@ -181,7 +196,7 @@ class PiyasaFiyat
         return [
             'yeterli' => false, 'adet' => 0, 'gercek_satis' => 0,
             'medyan' => null, 'min' => null, 'max' => null, 'ortalama' => null,
-            'guven' => 'yok', 'kapsam' => null,
+            'guven' => 'yok', 'kapsam' => null, 'km_medyan' => null, 'km_ayarli' => null,
         ];
     }
 }

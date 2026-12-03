@@ -31,7 +31,7 @@ class TakasController extends Controller
             'model.required' => 'Modeli yazın.',
         ]);
 
-        $piyasa = PiyasaFiyat::bul($data['make'], $data['model'], $data['model_year'] ?? null);
+        $piyasa = PiyasaFiyat::bul($data['make'], $data['model'], $data['model_year'] ?? null, null, $data['mileage_km'] ?? null);
 
         return view('takas.index', ['piyasa' => $piyasa, 'girdi' => $data]);
     }

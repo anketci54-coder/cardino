@@ -54,8 +54,15 @@
             <div class="k">ortalama (medyan)</div>
             <div class="medyan">{{ Para::format($piyasa['medyan'], 'GBP') }}</div>
             <div class="aralik">{{ Para::format($piyasa['min'], 'GBP') }} – {{ Para::format($piyasa['max'], 'GBP') }}</div>
+            @if (! empty($piyasa['km_ayarli']) && ! empty($girdi['mileage_km']))
+                <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+                    <div class="k">senin km'ne göre (~{{ number_format($girdi['mileage_km'], 0, ',', '.') }} km)</div>
+                    <div style="font-size:30px;font-weight:800;color:var(--ink);margin-top:2px">{{ Para::format($piyasa['km_ayarli'], 'GBP') }}</div>
+                    <div class="alt" style="margin-top:2px">piyasa ortanca km'i ~{{ number_format($piyasa['km_medyan'], 0, ',', '.') }}; farka göre ayarlandı</div>
+                </div>
+            @endif
             <div class="alt">{{ $piyasa['adet'] }} ilana göre · güven {{ $pg[$piyasa['guven']] ?? $piyasa['guven'] }}@if (! empty($piyasa['kapsam'])) · {{ $piyasa['kapsam'] }}@endif<br>
-                İlan fiyatlarının ortalaması; km ve donanıma göre değişir, gerçek satış genelde biraz altında olur.</div>
+                İlan fiyatlarının ortalaması; donanıma göre de değişir, gerçek satış genelde biraz altında olur.</div>
         </section>
     @else
         <section class="panel box fiyat-kart bos">
