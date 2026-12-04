@@ -63,11 +63,17 @@
 </div>
 
 <div class="ozet">
+    @if (! empty($sonuc['azami_teklif']) && $sonuc['importable'])
+        <div class="kutu" style="border-color:#bfdbfe;background:#eff6ff">
+            <div class="k">Azami teklif</div>
+            <div class="v" style="color:#1f6feb">{{ Para::format($sonuc['azami_teklif'], $sonuc['alis_para'] ?? 'GBP') }}</div>
+            <div style="font-size:11px;color:var(--muted)">hedef kârı korur</div>
+        </div>
+    @endif
     <div class="kutu"><div class="k">Gümrüklü maliyet</div><div class="v">{{ Para::format($firsat->landed_cost, 'GBP') }}</div></div>
-    <div class="kutu"><div class="k">Önerilen satış</div><div class="v">{{ Para::format($firsat->suggested_sale, 'GBP') }}</div></div>
-    @if ($firsat->expected_sale !== null)
-        <div class="kutu"><div class="k">Beklenen satış</div><div class="v">{{ Para::format($firsat->expected_sale, 'GBP') }}</div></div>
-        <div class="kutu"><div class="k">Beklenen kâr</div><div class="v {{ $firsat->expected_profit >= 0 ? 'pos' : 'neg' }}">{{ Para::format($firsat->expected_profit, 'GBP') }}@if($firsat->margin!==null)<span style="font-size:14px"> ({{ rtrim(rtrim(number_format($firsat->margin,1,',','.'),'0'),',') }}%)</span>@endif</div></div>
+    @if ($sonuc['expected'] !== null)
+        <div class="kutu"><div class="k">Beklenen satış</div><div class="v">{{ Para::format($sonuc['expected'], 'GBP') }}@if(($sonuc['expected_kaynak'] ?? '')==='piyasa')<span style="font-size:12px;color:var(--muted)"> · piyasa</span>@endif</div></div>
+        <div class="kutu"><div class="k">Beklenen kâr</div><div class="v {{ $sonuc['profit'] >= 0 ? 'pos' : 'neg' }}">{{ Para::format($sonuc['profit'], 'GBP') }}@if($sonuc['margin']!==null)<span style="font-size:14px"> ({{ rtrim(rtrim(number_format($sonuc['margin'],1,',','.'),'0'),',') }}%)</span>@endif</div></div>
     @endif
     <div class="kutu"><div class="k">5 yaş sınırı</div><div class="v" style="font-size:18px">{{ optional($firsat->import_deadline)->format('d.m.Y') }}@if($firsat->importable && $sonuc['gunKalan']!==null)<span style="font-size:13px;color:var(--muted)"> · {{ $sonuc['gunKalan'] }} gün</span>@endif</div></div>
 </div>

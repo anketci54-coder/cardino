@@ -39,6 +39,9 @@
 .crd-rozet.crd-al { background: #dcfce7; color: #166534; }
 .crd-rozet.crd-gec { background: #fee2e2; color: #991b1b; }
 .crd-rozet.crd-dusun { background: #fef3c7; color: #92400e; }
+.crd-azami { margin: 12px 0; padding: 12px 14px; border-radius: 10px; background: #eff6ff; border: 1px solid #bfdbfe; text-align: center; }
+.crd-azami-k { font-size: 12px; color: #1e3a8a; text-transform: uppercase; letter-spacing: .03em; }
+.crd-azami-v { font-size: 28px; font-weight: 900; color: #1f6feb; margin-top: 2px; }
 .crd-bilgi { margin: 12px 0; }
 .crd-bilgi > div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f1f5f9; }
 .crd-bilgi .crd-k { color: #64748b; }

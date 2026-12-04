@@ -145,15 +145,31 @@
     });
   }
 
+  function paraFmt(n, para) {
+    if (n == null) return '—';
+    const sym = { GBP: '£', JPY: '¥', USD: '$', EUR: '€', TRY: '₺' }[para] || ((para || '') + ' ');
+    return sym + Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 0 });
+  }
+
   function sonucGoster(kutu, f, yeni) {
     kutu.innerHTML = '';
     const sinif = { al: 'crd-al', gec: 'crd-gec', dusun: 'crd-dusun' }[f.karar] || '';
     kutu.appendChild(el('div', { class: 'crd-rozet ' + sinif, text: f.karar_etiket }));
+
+    // Azami teklif — Motor 1 vurgusu (alış para biriminde)
+    if (f.azami_teklif != null && f.ithal_edilebilir) {
+      const az = el('div', { class: 'crd-azami' });
+      az.appendChild(el('div', { class: 'crd-azami-k', text: 'Azami teklif (hedef kârı korur)' }));
+      az.appendChild(el('div', { class: 'crd-azami-v', text: paraFmt(f.azami_teklif, f.alis_para) }));
+      kutu.appendChild(az);
+    }
+
     const bilgi = el('div', { class: 'crd-bilgi' });
     const sat = (a, b) => bilgi.appendChild(el('div', {}, el('span', { class: 'crd-k', text: a }), el('b', { text: b })));
     const gbp = (n) => (n == null ? '—' : '£' + Number(n).toLocaleString('tr-TR', { maximumFractionDigits: 0 }));
+    if (f.piyasa_medyan != null) sat('KKTC piyasası', gbp(f.piyasa_medyan) + ' · ' + (f.piyasa_adet || 0) + ' ilan');
+    if (f.beklenen_satis != null) sat('Beklenen satış', gbp(f.beklenen_satis) + (f.beklenen_kaynak === 'piyasa' ? ' (piyasa)' : ''));
     sat('Gümrüklü maliyet', gbp(f.gumruklu_maliyet));
-    sat('Önerilen satış', gbp(f.onerilen_satis));
     if (f.beklenen_kar != null) sat('Beklenen kâr', gbp(f.beklenen_kar) + (f.marj != null ? ' (%' + f.marj + ')' : ''));
     sat('5 yaş sınırı', f.ithal_edilebilir ? (f.son_tarih + ' · ' + f.gun_kalan + ' gün') : 'DOLMUŞ — ithal edilemez');
     kutu.appendChild(bilgi);

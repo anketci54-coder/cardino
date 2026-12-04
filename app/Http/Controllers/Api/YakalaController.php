@@ -113,6 +113,12 @@ class YakalaController extends Controller
                 'ithal_edilebilir' => $sonuc['importable'],
                 'son_tarih' => $sonuc['deadline']->toDateString(),
                 'gun_kalan' => $sonuc['gunKalan'],
+                'beklenen_satis' => $sonuc['expected'] !== null ? round($sonuc['expected'], 2) : null,
+                'beklenen_kaynak' => $sonuc['expected_kaynak'],       // 'piyasa' | 'girdi'
+                'azami_teklif' => $sonuc['azami_teklif'],             // alış para biriminde
+                'alis_para' => $sonuc['alis_para'],
+                'piyasa_medyan' => $sonuc['piyasa']['medyan'] ?? null,
+                'piyasa_adet' => $sonuc['piyasa']['adet'] ?? 0,
                 'url' => route('firsat.show', $firsat),
             ],
         ]);
