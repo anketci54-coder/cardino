@@ -70,3 +70,10 @@ biten adımları listede işaretle, GitHub ve sunucuyu eşit tut.
 - **Omurga = galerimplus feed** (temiz, robots-izinli, her gün tazelenir) + kendi gerçek satışlar + gelince **kktcarabam Excel**. kktcar nazik günlük sızıntı olarak birikir.
 - **Bitti (Motor 1 — azami teklif):** `FirsatDegerlendirici` beklenen satış boşsa `PiyasaFiyat::bul` ile piyasadan çeker (km'ye göre ayarlı); maliyet motoru alış fiyatında afin olduğundan iki değerlendirmeyle **azami teklif** (hedef kârı koruyan en yüksek alış) çözülür. Yakala API + eklenti overlay'inde "Azami teklif" kutusu (alış para biriminde) + "KKTC piyasası" satırı. Fırsat ekranında mavi "Azami teklif" kutusu. Eklenti v0.2.0 Kürşat'a verildi.
 - **Sırada:** kktcarabam Excel içe-aktarımı (dosya gelince, kaynak='kktcarabam'); eklenti alan testi (SBT/AutoTrader, Kürşat); UX: not/donanım otomatik büyük harf (AMG, M Drive, Night Edition / "Motor Takozu Değişti.").
+
+## Güncelleme 2026-12-04 (b) — Eklenti kktcar modu
+
+- **Karar:** kktcar'ı sunucudan toplu kazıyamıyoruz (throttle). Çözüm: **galerici kendi tarayıcı oturumunda kktcar'da gezerken** gördüğü sayfadaki araçları eklentiyle tek tıkla arşive ekler. Tamamen temiz (kendi oturumu, kendi tıklaması, robots izinli, yalnızca araç+fiyat, kişisel veri yok). Yakala ile aynı felsefe.
+- **Backend:** `POST /api/piyasa-topla` (galeri token). `App\Support\PiyasaArsiv::yaz()` ortak yazıcı (komut + API aynı yoldan; v1 GBP, 500–500.000 aralık, kişisel veri kabul etmez). Test: 2 araç → 1 yazıldı / 1 elendi (fiyat<500); tokensız 401; test kaydı silindi. ✓
+- **Eklenti v0.3.0:** `kktcar.js` içerik scripti. Grid/liste sayfasında her karttan başlık (yıl marka model) + görünür £fiyat; tekil ilan sayfasında ld+json Car'dan tam kayıt (km dahil). Yüzen buton "Cardino: N aracı arşive ekle" + durum balonu. kktcar SPA olduğundan sayfa değişince sayaç tazelenir. Kürşat sayfa sayfa gezip her sayfada basar. Zip Kürşat'a verildi (0.3.0).
+- **Not:** kktcar günlük nazik cron (02:20, limit 120) duruyor — eklenti onun üstüne, Kürşat'ın gezdiği sayfalardan hızlı dolum sağlar.
