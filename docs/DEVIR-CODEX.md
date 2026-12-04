@@ -132,7 +132,7 @@ Kümülatif, hepsi CIF üzerinden. **Sıra:**
 - `app/Console/Commands/` — GaleriOlustur, GaleriToken, KullaniciOlustur, KurGuncelle, KurGuncelleOtomatik, **PiyasaTara**.
 - `resources/views/` — araclar, maliyet, firsat, stok, takas, yonetim, panel, partials (**partials/piyasa.blade.php** = "Piyasa referansı · KKTC"), layouts.
 - `eklenti/` — manifest.json, arkaplan.js, okuyucu.js, icerik.js, **kktcar.js**, pencere.css, popup.html/js, README.md.
-- `docs/` — DEVAM.md (durum), kararlar.md (kalıcı kararlar), surec.md (araç yaşam döngüsü), veri-politikasi.md, sorular.md (galeri anketi), vergi-kaynaklari.md, **bu dosya (DEVIR-CODEX.md)**.
+- `docs/` — DEVAM.md (durum), kararlar.md (kalıcı kararlar), **kktc-galeri-isleyisi.md (saha gerçeği / domain anlatımı)**, surec.md (araç yaşam döngüsü + vergi aşamaları), veri-politikasi.md, sorular.md (galeri anketi), vergi-kaynaklari.md, **bu dosya (DEVIR-CODEX.md)**.
 
 ## 10. Değişmez kurallar (Codex de uyacak)
 
