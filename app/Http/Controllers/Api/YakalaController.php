@@ -124,6 +124,49 @@ class YakalaController extends Controller
         ]);
     }
 
+    /**
+     * Eklentiden TOPLU piyasa (asking) fiyatı toplama. Galerici kktcar gibi İZİNLİ bir
+     * KKTC ilan sitesinde KENDİ tarayıcı oturumunda gezinirken, gördüğü sayfadaki araçları
+     * (yalnızca marka/model/yıl/km/fiyat) buraya yollar. Sunucu kendi gidip kazımaz.
+     * Kişisel veri (satıcı adı/telefon) kabul edilmez.
+     */
+    public function piyasaTopla(Request $request): JsonResponse
+    {
+        $galeri = $this->galeriyiBul($request);
+        if (! $galeri) {
+            return response()->json(['ok' => false, 'hata' => 'Geçersiz veya eksik token.'], 401);
+        }
+
+        $data = $request->validate([
+            'kaynak' => ['nullable', 'string', 'max:40'],
+            'araclar' => ['required', 'array', 'min:1', 'max:200'],
+            'araclar.*.make' => ['nullable', 'string', 'max:60'],
+            'araclar.*.model' => ['required', 'string', 'max:120'],
+            'araclar.*.model_year' => ['nullable', 'integer', 'min:1980', 'max:'.(date('Y') + 1)],
+            'araclar.*.mileage_km' => ['nullable', 'integer', 'min:0', 'max:2000000'],
+            'araclar.*.price' => ['required', 'numeric', 'min:0'],
+            'araclar.*.currency' => ['nullable', 'string', 'max:8'],
+            'araclar.*.harici_id' => ['nullable', 'string', 'max:120'],
+        ]);
+
+        // Yalnızca robots'un izin verdiği kaynaklar. (kktcarabam HARİÇ — bkz. PiyasaTara.)
+        $kaynak = in_array($data['kaynak'] ?? '', ['kktcar', 'galerimplus'], true) ? $data['kaynak'] : 'kktcar';
+
+        $yazilan = 0;
+        $elenen = 0;
+        foreach ($data['araclar'] as $a) {
+            \App\Support\PiyasaArsiv::yaz($kaynak, $a) ? $yazilan++ : $elenen++;
+        }
+
+        return response()->json([
+            'ok' => true,
+            'kaynak' => $kaynak,
+            'gelen' => count($data['araclar']),
+            'yazilan' => $yazilan,
+            'elenen' => $elenen,
+        ]);
+    }
+
     /** İstekten token'ı çıkarıp aktif galeriyi bulur (Bearer ya da X-Cardino-Token). */
     private function galeriyiBul(Request $request): ?Gallery
     {

@@ -48,5 +48,9 @@ chrome.runtime.onMessage.addListener((mesaj, _gonderen, yanitla) => {
     istek('/api/yakala', { method: 'POST', body: JSON.stringify(mesaj.veri || {}) }).then(yanitla);
     return true;
   }
+  if (mesaj && mesaj.tip === 'piyasa') {
+    istek('/api/piyasa-topla', { method: 'POST', body: JSON.stringify(mesaj.veri || {}) }).then(yanitla);
+    return true;
+  }
   return false;
 });

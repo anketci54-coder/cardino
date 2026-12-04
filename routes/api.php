@@ -11,3 +11,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('yakala/ben', [YakalaController::class, 'ben'])->name('api.yakala.ben');
 Route::post('yakala', [YakalaController::class, 'yakala'])->name('api.yakala');
+
+// Eklenti "kktcar modu": galericinin kendi gezintisinde gördüğü sayfadaki araçları
+// (yalnızca marka/model/yıl/km/fiyat) toplu olarak piyasa arşivine ekler.
+Route::post('piyasa-topla', [YakalaController::class, 'piyasaTopla'])->name('api.piyasa.topla');
