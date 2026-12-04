@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Http;
  */
 class PiyasaTara extends Command
 {
-    protected $signature = 'cardino:piyasa-tara {site?} {--limit=0} {--yaz} {--bekle=2}';
+    protected $signature = 'cardino:piyasa-tara {site?} {--limit=0} {--yaz} {--bekle=2} {--hepsi}';
 
     protected $description = 'KKTC ilan sitelerinden halka açık araç+fiyat toplar (robots dostu, kişisel veri yok)';
 
@@ -63,13 +63,24 @@ class PiyasaTara extends Command
         return self::SUCCESS;
     }
 
-    /** Sitemap'ten ilan URL'leri → her ilandan ld+json (düşük hız). */
+    /**
+     * Sitemap'ten ilan URL'leri → her ilandan ld+json (düşük hız, nazik).
+     *
+     * ÖNEMLİ: kktcar sunucusu VPS'ten gelen ardışık hızlı isteklerden sonra bağlantıyı
+     * keser (HTTP 000). Bu yüzden:
+     *  - Elimizde ZATEN olan ilanlar fetch edilmeden atlanır → her çalıştırma YENİ ilanlara
+     *    ilerler (hep aynı ilk 300'de tıkanmayız). Böylece 23 bin ilanı günlere yayarak,
+     *    siteyi yormadan, zamanla toplarız.
+     *  - Üst üste çok bağlantı hatası gelirse (site bizi throttle'ladı) nazikçe durur,
+     *    ertesi gün kaldığı yerden devam eder.
+     */
     private function listingTara(string $ad, array $cfg): void
     {
         $limit = (int) $this->option('limit');
         $bekle = max(1, (int) $this->option('bekle'));
+        $hepsi = (bool) $this->option('hepsi'); // elimizdekileri de yeniden fetch et (fiyat tazele)
 
-        // 1) sitemap'lerden ilan URL'lerini topla
+        // 1) sitemap'lerden TÜM ilan URL'lerini topla (limit'i burada uygulamıyoruz)
         $urller = [];
         foreach ($cfg['sitemaps'] as $sm) {
             try {
@@ -94,23 +105,43 @@ class PiyasaTara extends Command
                     }
                 }
             }
-            if ($limit > 0 && count($urller) >= $limit) {
-                break;
-            }
         }
         $urller = array_keys($urller);
+        $toplam = count($urller);
+
+        // 2) elimizde OLANLARI fetch etmeden ayıkla → her çalıştırma yeni ilanlara ilerler
+        $atlanan = 0;
+        if (! $hepsi) {
+            $varolan = PiyasaKayit::where('kaynak', $ad)->pluck('harici_id')->flip();
+            $yeniler = [];
+            foreach ($urller as $u) {
+                if (isset($varolan[$this->ilanId($u)])) {
+                    $atlanan++;
+                    continue;
+                }
+                $yeniler[] = $u;
+            }
+            $urller = $yeniler;
+        }
+
+        // 3) bu çalıştırmanın kapasitesi (cron günlük küçük parça çeker)
         if ($limit > 0) {
             $urller = array_slice($urller, 0, $limit);
         }
-        $this->line('  ilan URL: '.count($urller).' · bekleme '.$bekle.'sn');
+        $this->line("  sitemap {$toplam} ilan · elimizde {$atlanan} (atlandı) · bu tur ".count($urller)." · bekleme {$bekle}sn");
 
         $islenen = 0;
         $yazilan = 0;
+        $hata = 0;        // toplam bağlantı/çekme hatası
+        $ustuste = 0;     // ardışık hata — site bizi kesiyorsa nazikçe dur
         $ornek = [];
         foreach ($urller as $url) {
+            $ok = false;
             try {
-                $r = Http::withHeaders(['User-Agent' => self::UA])->timeout(20)->get($url);
+                $r = Http::withHeaders(['User-Agent' => self::UA])->connectTimeout(15)->timeout(25)->get($url);
                 if ($r->ok()) {
+                    $ok = true;
+                    $ustuste = 0;
                     $arac = $this->ilandanArac($r->body(), $url);
                     if ($arac) {
                         $islenen++;
@@ -128,13 +159,22 @@ class PiyasaTara extends Command
             } catch (\Throwable $e) {
                 // tek ilan hatası taramayı durdurmaz
             }
+            if (! $ok) {
+                $hata++;
+                $ustuste++;
+                // Site bizi throttle'ladı (üst üste 15 hata) → bugünlük bırak, yarın devam.
+                if ($ustuste >= 15) {
+                    $this->warn("  site ardışık {$ustuste} istekte yanıt vermedi — nazikçe duruldu (yarın kaldığı yerden).");
+                    break;
+                }
+            }
             sleep($bekle); // düşük hız — siteyi yormayalım
         }
 
         foreach ($ornek as $o) {
             $this->line($o);
         }
-        $this->line("  işlenen: {$islenen}".($this->option('yaz') ? " · yazılan: {$yazilan}" : ' (deneme)'));
+        $this->line("  işlenen: {$islenen}".($this->option('yaz') ? " · yazılan: {$yazilan}" : ' (deneme)')." · hata: {$hata}");
     }
 
     /** İlan sayfasının ld+json'undan araç+fiyat çıkarır (kişisel veri yok). */
