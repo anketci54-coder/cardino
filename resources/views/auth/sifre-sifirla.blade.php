@@ -1,12 +1,12 @@
 @extends('layouts.base')
-@section('title', 'Yeni şifre · Cardino')
+@section('title', 'Yeni şifre · Motero')
 @push('head')
 <style>
     .wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
-    .card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 32px 28px; }
+    .card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 36px 32px; box-shadow: 0 12px 38px rgba(23,56,60,.07); }
     .head { margin-bottom: 20px; }
     .head .wordmark { font-size: 28px; }
-    .head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .head p { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
     form { display: grid; gap: 16px; }
     .btn { width: 100%; }
     .alt { margin-top: 18px; font-size: 14px; }
@@ -17,7 +17,7 @@
 <main class="wrap">
     <div class="card">
         <div class="head">
-            <div class="wordmark">Car<span>d</span>ino</div>
+            <div class="wordmark"><img src="{{ asset('brand/logo-primary.svg') }}" alt="Motero" width="164" height="46"></div>
             <p>Yeni şifre belirleyin</p>
         </div>
 

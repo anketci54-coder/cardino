@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Maliyet hesapla · Cardino')
+@section('title', 'Maliyet hesapla · Motero')
 @php use App\Support\Para; use App\Models\VergiOrani; @endphp
 @push('head')
 <style>

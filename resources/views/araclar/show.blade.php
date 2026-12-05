@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', $vehicle->title().' · Cardino')
+@section('title', $vehicle->title().' · Motero')
 @php use App\Support\Para; $v = $vehicle; $toplam = $v->totalCostBase(); $kar = $v->profitBase(); @endphp
 @push('head')
 <style>

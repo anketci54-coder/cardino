@@ -4,11 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Cardino')</title>
+    <title>@yield('title', 'Motero')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('brand/icon.svg') }}">
+    <meta name="theme-color" content="#17383C">
     <style>
         :root {
-            --bg: #f4f5f7; --surface: #ffffff; --ink: #14181f; --muted: #5c6573;
-            --line: #dde1e7; --brand: #0f2a44; --accent: #f2b705; --accent-ink: #3a2c00;
+            --bg: #F7F4ED; --surface: #ffffff; --ink: #212121; --muted: #526362;
+            --line: #d9dfdb; --brand: #17383C; --accent: #B66B43; --accent-ink: #212121;
             --danger: #b42318; --danger-bg: #fdecea;
             --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
@@ -16,7 +18,7 @@
         body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
         a { color: var(--brand); }
         .wordmark { font-weight: 800; letter-spacing: -0.02em; color: var(--brand); }
-        .wordmark span { color: var(--accent); }
+        .wordmark img { display: block; width: 164px; max-width: 100%; height: auto; }
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 0; border-radius: 8px;
                padding: .7rem 1.1rem; font: 600 15px var(--font); cursor: pointer; background: var(--brand); color: #fff; }
         .btn:hover { filter: brightness(1.15); }

@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Yönetim · Cardino')
+@section('title', 'Yönetim · Motero')
 @php use App\Models\User; @endphp
 @push('head')
 <style>

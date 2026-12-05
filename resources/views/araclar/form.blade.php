@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', ($vehicle->exists ? 'Aracı düzenle' : 'Araç ekle').' · Cardino')
+@section('title', ($vehicle->exists ? 'Aracı düzenle' : 'Araç ekle').' · Motero')
 @push('head')
 <style>
     form.card { padding: 22px; display: grid; gap: 22px; }

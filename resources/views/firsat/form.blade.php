@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Yeni fırsat · Cardino')
+@section('title', 'Yeni fırsat · Motero')
 @php use App\Support\Para; use App\Models\Firsat; use App\Models\Vehicle; @endphp
 @push('head')
 <style>

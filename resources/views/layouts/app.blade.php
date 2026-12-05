@@ -4,12 +4,13 @@
     .top { background: var(--brand); color: #fff; }
     .top-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
               padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
-    .top .wordmark { color: #fff; font-size: 22px; text-decoration: none; }
+    .top .wordmark { flex: none; text-decoration: none; }
+    .top .wordmark img { width: 132px; }
     .nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
-    .nav a { color: #c9d5e3; text-decoration: none; padding: .4rem .7rem; border-radius: 6px; font-weight: 600; font-size: 14px; }
+    .nav a { color: #e0e8e4; text-decoration: none; padding: .4rem .7rem; border-radius: 6px; font-weight: 600; font-size: 14px; }
     .nav a:hover, .nav a.on { color: #fff; background: rgba(255,255,255,.12); }
     .who { display: flex; align-items: center; gap: 12px; font-size: 14px; }
-    .who small { color: #b9c6d6; display: block; }
+    .who small { color: #d1ded9; display: block; }
     .who .btn-ghost { color: #fff; border-color: rgba(255,255,255,.35); padding: .4rem .75rem; }
     .page { max-width: 1200px; margin: 0 auto; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
     .page-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -27,7 +28,7 @@
 @section('body')
 <header class="top">
     <div class="top-in">
-        <a class="wordmark" href="{{ route('panel') }}">Car<span>d</span>ino</a>
+        <a class="wordmark" href="{{ route('panel') }}"><img src="{{ asset('brand/logo-reverse.svg') }}" alt="Motero" width="132" height="37"></a>
         <nav class="nav">
             <a href="{{ route('panel') }}" @class(['on' => request()->routeIs('panel')])>Panel</a>
             <a href="{{ route('araclar.index') }}" @class(['on' => request()->routeIs('araclar.*') && !request()->routeIs('araclar.hizli')])>Araçlar</a>

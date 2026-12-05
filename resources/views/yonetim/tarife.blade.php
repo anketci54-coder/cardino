@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Tarife · Cardino')
+@section('title', 'Tarife · Motero')
 @php use App\Models\VergiOrani; use App\Models\GumrukAyar; @endphp
 @push('head')
 <style>

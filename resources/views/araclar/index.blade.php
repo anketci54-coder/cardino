@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Araçlar · Cardino')
+@section('title', 'Araçlar · Motero')
 @push('head')
 <style>
     .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }

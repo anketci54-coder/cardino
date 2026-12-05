@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Takas · Piyasa fiyatı · Cardino')
+@section('title', 'Takas · Piyasa fiyatı · Motero')
 @php use App\Support\Para; $pg = ['dusuk' => 'düşük', 'orta' => 'orta', 'yuksek' => 'yüksek']; @endphp
 @push('head')
 <style>
