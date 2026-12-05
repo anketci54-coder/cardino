@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "brand": "MOTERO",
+  "domain": "motero.site",
+  "colors": {
+    "petrol": "#17383C",
+    "copper": "#B66B43",
+    "ivory": "#F7F4ED",
+    "charcoal": "#212121",
+    "white": "#FFFFFF"
+  },
+  "font": {
+    "ui": "system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+  },
+  "slogan": {
+    "tr": "Ticaretin doğru yönü.",
+    "en": "The right direction for your business.",
+    "el": "Η σωστή κατεύθυνση για την επιχείρησή σας."
+  }
+}
